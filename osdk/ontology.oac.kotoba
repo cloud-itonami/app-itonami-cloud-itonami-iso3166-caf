@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-caf
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cafmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-caf")
+  (:iri-base "https://itonami.cloud/ns/caf-market-entry-compliance#")
+
+  (class :caf-market-entry-compliance/ProcurementActor
+    (:extends [:kotoba/Resource])
+    (:implements [:caf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :caf-market-entry-compliance/entityId)
+    (:required [:caf-market-entry-compliance/entityId :caf-market-entry-compliance/legalName :caf-market-entry-compliance/registrationDate :caf-market-entry-compliance/isEligibleForReservedContract :caf-market-entry-compliance/taxRegistrationStatus :caf-market-entry-compliance/provisionId])
+    (:invariant "Every ProcurementActor must have at least one active RccmRegistration before participating in any ProcurementPhase.")
+    (:meaning "OHADA company-law registration gate"))
+
+  (class :caf-market-entry-compliance/RccmRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:caf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :caf-market-entry-compliance/registrationId)
+    (:required [:caf-market-entry-compliance/registrationId :caf-market-entry-compliance/actorEntityId :caf-market-entry-compliance/filingDate :caf-market-entry-compliance/capitalAmount :caf-market-entry-compliance/isActive :caf-market-entry-compliance/entityId])
+    (:invariant "A ProcurementActor's DgidTaxRecord.complianceScore must be >= 60 to be eligible for reserved-contract evaluation.")
+    (:meaning "Tax-registration compliance invariant"))
+
+  (class :caf-market-entry-compliance/DgidTaxRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:caf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :caf-market-entry-compliance/taxRecordId)
+    (:required [:caf-market-entry-compliance/taxRecordId :caf-market-entry-compliance/actorEntityId :caf-market-entry-compliance/numContribuable :caf-market-entry-compliance/lastFilingDate :caf-market-entry-compliance/complianceScore :caf-market-entry-compliance/entityId])
+    (:invariant "Each ProcurementPhase must be overseen by exactly one RegulatoryBody whose bodyCode matches the phase's jurisdictional level.")
+    (:meaning "Regulatory authority separation under Loi N° 25.016"))
+
+  (class :caf-market-entry-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:caf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :caf-market-entry-compliance/phaseId)
+    (:required [:caf-market-entry-compliance/phaseId :caf-market-entry-compliance/phaseCode :caf-market-entry-compliance/startedAt :caf-market-entry-compliance/completedAt :caf-market-entry-compliance/isReserved :caf-market-entry-compliance/entityId :caf-market-entry-compliance/bodyId])
+    (:invariant "A StatuteProvision with isEnforced=true must have an effectiveDate no later than the current timestamp.")
+    (:meaning "Legal provision enforcement tracking"))
+
+  (class :caf-market-entry-compliance/RegulatoryBody
+    (:extends [:kotoba/Resource])
+    (:implements [:caf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :caf-market-entry-compliance/bodyId)
+    (:required [:caf-market-entry-compliance/bodyId :caf-market-entry-compliance/bodyCode :caf-market-entry-compliance/jurisdictionLevel :caf-market-entry-compliance/establishedDate :caf-market-entry-compliance/isActive])
+    (:invariant "A ProcurementPhase cannot have a completedAt timestamp while startedAt is null, and cannot transition to completed without passing through a")
+    (:meaning "Phase state-machine invariant"))
+
+  (class :caf-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:caf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :caf-market-entry-compliance/provisionId)
+    (:required [:caf-market-entry-compliance/provisionId :caf-market-entry-compliance/articleNumber :caf-market-entry-compliance/sourceInstrument :caf-market-entry-compliance/effectiveDate :caf-market-entry-compliance/isEnforced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A legal provision from the Code de la Commande Publique or related OHADA instruments, cataloged for compliance evaluation."))
+
+  (relation :caf-market-entry-compliance/hasRccmRegistration
+    (:from :caf-market-entry-compliance/ProcurementActor)
+    (:to :caf-market-entry-compliance/RccmRegistration)
+    (:foreign-key :caf-market-entry-compliance/entityId))
+
+  (relation :caf-market-entry-compliance/hasDgidTaxRecord
+    (:from :caf-market-entry-compliance/ProcurementActor)
+    (:to :caf-market-entry-compliance/DgidTaxRecord)
+    (:foreign-key :caf-market-entry-compliance/entityId))
+
+  (relation :caf-market-entry-compliance/participatesInPhase
+    (:from :caf-market-entry-compliance/ProcurementActor)
+    (:to :caf-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :caf-market-entry-compliance/entityId))
+
+  (relation :caf-market-entry-compliance/overseesPhase
+    (:from :caf-market-entry-compliance/RegulatoryBody)
+    (:to :caf-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :caf-market-entry-compliance/bodyId))
+
+  (relation :caf-market-entry-compliance/governsActor
+    (:from :caf-market-entry-compliance/StatuteProvision)
+    (:to :caf-market-entry-compliance/ProcurementActor)
+    (:foreign-key :caf-market-entry-compliance/provisionId))
+
+  (action :caf-market-entry-compliance/register-rccm-actor
+    (:target :caf-market-entry-compliance/ProcurementActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ProcurementActor and initiates its RCCM registration under OHADA AUDCG."))
+
+  (action :caf-market-entry-compliance/update-dgid-tax-status
+    (:target :caf-market-entry-compliance/DgidTaxRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the compliance score and last filing date for a DGID tax record."))
+
+  (action :caf-market-entry-compliance/advance-procurement-phase
+    (:target :caf-market-entry-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a procurement phase from in-progress to completed and records the completion timestamp."))
+
+  (action :caf-market-entry-compliance/evaluate-reserved-contract-eligibility
+    (:target :caf-market-entry-compliance/ProcurementActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a ProcurementActor meets the Marché réservé eligibility gate under the Code de la Commande Publique."))
+
+  (action :caf-market-entry-compliance/deactivate-regulatory-body
+    (:target :caf-market-entry-compliance/RegulatoryBody)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a RegulatoryBody as inactive, halting oversight of any in-progress procurement phases."))
+
+)

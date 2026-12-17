@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementActor } from './ProcurementActor.js';
+import type { Iso3166CafSchemeEntry } from './Iso3166CafSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DgidTaxRecord {
+export namespace Iso3166CafReceipt {
   export type PropertyKeys =
-    | 'actorEntityId'
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastFilingDate'
-    | 'numContribuable'
-    | 'taxRecordId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly taxpayerActor: $SingleLinkAccessor<ProcurementActor>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166CafSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorEntityId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorEntityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceScore'
-     */
-    readonly complianceScore: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace DgidTaxRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace DgidTaxRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastFilingDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastFilingDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NumContribuable'
+     *   display name: 'ReceiptId'
      */
-    readonly numContribuable: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaxRecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taxRecordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace DgidTaxRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DgidTaxRecord, DgidTaxRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166CafReceipt, Iso3166CafReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DgidTaxRecord.Props = keyof DgidTaxRecord.Props,
-  > = $Osdk.Instance<DgidTaxRecord, OPTIONS, K>;
+    K extends keyof Iso3166CafReceipt.Props = keyof Iso3166CafReceipt.Props,
+  > = $Osdk.Instance<Iso3166CafReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DgidTaxRecord.Props = keyof DgidTaxRecord.Props,
+    K extends keyof Iso3166CafReceipt.Props = keyof Iso3166CafReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DgidTaxRecord extends $ObjectTypeDefinition {
+export interface Iso3166CafReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DgidTaxRecord';
-  primaryKeyApiName: 'taxRecordId';
+  apiName: 'Iso3166CafReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DgidTaxRecord.ObjectSet;
-    props: DgidTaxRecord.Props;
-    linksType: DgidTaxRecord.Links;
-    strictProps: DgidTaxRecord.StrictProps;
-    requiredProps: 'taxRecordId';
-    apiName: 'DgidTaxRecord';
-    description: 'A tax registration record held with the Direction Générale des Impôts et Domaines (DGID) of the Central African Republic.';
-    displayName: 'DGID Tax Record';
+    objectSet: Iso3166CafReceipt.ObjectSet;
+    props: Iso3166CafReceipt.Props;
+    linksType: Iso3166CafReceipt.Links;
+    strictProps: Iso3166CafReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166CafReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-CAF.';
+    displayName: 'ISO3166-CAF Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface DgidTaxRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      taxpayerActor: $ObjectMetadata.Link<ProcurementActor, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166CafSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taxRecordId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorEntityId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorEntityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceScore'
-       */
-      complianceScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface DgidTaxRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface DgidTaxRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastFilingDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastFilingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NumContribuable'
+       *   display name: 'ReceiptId'
        */
-      numContribuable: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxRecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      taxRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface DgidTaxRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DgidTaxRecord';
+    rid: 'ri.Iso3166CafReceipt';
     status: 'ACTIVE';
-    titleProperty: 'taxRecordId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DgidTaxRecord = {
+export const Iso3166CafReceipt = {
   type: 'object',
-  apiName: 'DgidTaxRecord',
+  apiName: 'Iso3166CafReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taxRecordId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DgidTaxRecord',
+    rid: 'ri.Iso3166CafReceipt',
   },
-} satisfies DgidTaxRecord & { internalDoNotUseMetadata: { rid: string } } as DgidTaxRecord;
+} satisfies Iso3166CafReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166CafReceipt;

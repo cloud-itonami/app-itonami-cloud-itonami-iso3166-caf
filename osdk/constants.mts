@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-caf" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.cafmarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166caf" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Caf" as const;
-export const ONTOLOGY_DISPLAY_NAME = "CAF Public-Sector Market-Entry & Procurement Compliance" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for Central African Republic public-procurement compliance actors, covering RCCM/OHADA business registration, DGID tax registration, and Code de la Commande Publique (Loi N° 25.016) reserved-" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/caf-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-CAF Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-CAF: cloud-itonami-iso3166-caf" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166CafToRepositoryAnchor",
+    "fromObject": "Iso3166CafSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166CafToCanonicalParent",
+    "fromObject": "Iso3166CafSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-caf-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProcurementActor": "entityId",
-  "RccmRegistration": "registrationId",
-  "DgidTaxRecord": "taxRecordId",
-  "ProcurementPhase": "phaseId",
-  "RegulatoryBody": "bodyId",
-  "StatuteProvision": "provisionId"
+  "Iso3166CafSchemeEntry": "schemeEntryId",
+  "Iso3166CafConceptNode": "conceptNodeId",
+  "Iso3166CafCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166CafReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-rccm-actor": {
-    "objectType": "ProcurementActor",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166CafSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "update-dgid-tax-status": {
-    "objectType": "DgidTaxRecord",
-    "primaryKey": "taxRecordId"
+  "register-concept-node": {
+    "objectType": "Iso3166CafConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-procurement-phase": {
-    "objectType": "ProcurementPhase",
-    "primaryKey": "phaseId"
-  },
-  "evaluate-reserved-contract-eligibility": {
-    "objectType": "ProcurementActor",
-    "primaryKey": "entityId"
-  },
-  "deactivate-regulatory-body": {
-    "objectType": "RegulatoryBody",
-    "primaryKey": "bodyId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166CafCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

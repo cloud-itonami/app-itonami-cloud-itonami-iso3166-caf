@@ -1,22 +1,16 @@
-export {
-  advanceProcurementPhase,
-  deactivateRegulatoryBody,
-  evaluateReservedContractEligibility,
-  registerRccmActor,
-  updateDgidTaxStatus,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DgidTaxRecord,
-  ProcurementActor,
-  ProcurementPhase,
-  RccmRegistration,
-  RegulatoryBody,
-  StatuteProvision,
+  RepositoryAnchor,
+  Iso3166CafConceptNode,
+  Iso3166CafCrosswalkEdge,
+  Iso3166CafReceipt,
+  Iso3166CafSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
